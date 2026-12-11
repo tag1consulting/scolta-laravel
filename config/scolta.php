@@ -744,6 +744,37 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Sort Control
+    |--------------------------------------------------------------------------
+    |
+    | How 'sort_options' render: 'links' is the "Sort: Relevance | <label> ..."
+    | link list, 'select' a labelled drop-down. Both write the same ?sort=
+    | parameter. The label text is the 'sort' key of 'labels'. Anything else
+    | is treated as 'links'.
+    |
+    */
+
+    'sort_control' => 'links',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Expansion Status
+    |--------------------------------------------------------------------------
+    |
+    | Where the results header says whether query expansion is on. 'inline'
+    | folds it into the count sentence: 'Showing 12 of 74 results for "food"
+    | (with expanded terms - disable)'. 'separate' ends the count sentence at
+    | the query and renders the status and its switch as their own line:
+    | 'Includes expanded terms. Turn off'. The wording is the expansionOn,
+    | expansionOff, expansionTurnOff, expansionTurnOffLong and expansionTurnOn
+    | keys of 'labels'. Anything else is treated as 'inline'.
+    |
+    */
+
+    'expansion_status' => 'inline',
+
+    /*
+    |--------------------------------------------------------------------------
     | Search As You Type
     |--------------------------------------------------------------------------
     |

@@ -111,6 +111,12 @@
                 },
                 (array) config('scolta.sort_options', [])
             ))),
+            // Local-read like sortOptions: both properties land in scolta-php
+            // 2.0.0 (tag1consulting/scolta-php#394) and the behaviour lives in
+            // the bundle. An unrecognized value becomes the default, as the
+            // bundle would also do.
+            'sortControl' => config('scolta.sort_control', 'links') === 'select' ? 'select' : 'links',
+            'expansionStatus' => config('scolta.expansion_status', 'inline') === 'separate' ? 'separate' : 'inline',
             'filterFieldDescriptions' => $config->filterFieldDescriptions,
             // Search as you type. Ten top-level keys, not scoring keys. The
             // suggestion action goes through the normalizer so an unrecognized
