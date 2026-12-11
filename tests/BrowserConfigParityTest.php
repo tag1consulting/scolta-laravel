@@ -77,6 +77,9 @@ class BrowserConfigParityTest extends TestCase
         // (tag1consulting/scolta-php#392). Drop this entry once the lock
         // carries a bundle that reads the key.
         'sortOptions',
+        // Same, for tag1consulting/scolta-php#394.
+        'sortControl',
+        'expansionStatus',
     ];
 
     /**

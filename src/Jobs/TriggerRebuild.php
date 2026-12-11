@@ -345,9 +345,6 @@ class TriggerRebuild implements ShouldQueue
      *
      * @return StatusReport|null The chain's final report, or null when no child could run here.
      */
-    // phpstan cannot see SegmentNotRun cross ResumeChainRunner::run(), which
-    // carries no @throws for what the host's callable raises.
-    // @phpstan-ignore return.unusedType
     private function chain(BuildState $buildState, StatusReport $yielded, string $lockOwner, LoggerInterface $logger): ?StatusReport
     {
         $chain = app(ResumeChain::class);

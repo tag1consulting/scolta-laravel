@@ -208,6 +208,24 @@ class SearchComponentRenderTest extends TestCase
         $this->assertSame([], $config['labels']);
     }
 
+    public function test_sort_control_and_expansion_status_are_emitted_and_clamped(): void
+    {
+        $this->writeFile($this->outputDir.'/pagefind/pagefind-entry.json', '{}');
+        $config = $this->renderAndParseConfig();
+        $this->assertSame('links', $config['sortControl']);
+        $this->assertSame('inline', $config['expansionStatus']);
+
+        $this->setScoltaConfig(['scolta.sort_control' => 'select', 'scolta.expansion_status' => 'separate']);
+        $config = $this->renderAndParseConfig();
+        $this->assertSame('select', $config['sortControl']);
+        $this->assertSame('separate', $config['expansionStatus']);
+
+        $this->setScoltaConfig(['scolta.sort_control' => 'radio', 'scolta.expansion_status' => 'sideways']);
+        $config = $this->renderAndParseConfig();
+        $this->assertSame('links', $config['sortControl']);
+        $this->assertSame('inline', $config['expansionStatus']);
+    }
+
     public function test_sort_options_are_emitted_and_filtered(): void
     {
         $this->writeFile($this->outputDir.'/pagefind/pagefind-entry.json', '{}');
@@ -525,6 +543,10 @@ class SearchComponentRenderTest extends TestCase
             // Same pattern: ScoltaConfig::$sortOptions lands with
             // tag1consulting/scolta-php#392, past the locked version.
             'sortOptions',
+            // Same pattern: $sortControl and $expansionStatus land with
+            // tag1consulting/scolta-php#394, past the locked version.
+            'sortControl',
+            'expansionStatus',
         ];
 
         $fromPhp = array_keys((new ScoltaConfig)->toBrowserConfig());
